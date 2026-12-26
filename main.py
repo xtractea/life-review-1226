@@ -7,11 +7,19 @@ PARTS = {
 }
 
 
+MAX_CHARS = 180
+
+
 def assemble(parts):
-    line = f"{parts['genre']} {parts['plot']} - {parts['verdict']}."
-    assert len(line) <= 180, len(line)
+    assert list(parts) == ["genre", "plot", "verdict"], list(parts)
+    assert all(value.strip() and not value.endswith(".")
+               for value in parts.values())
+    line = f"{parts['genre']} {parts['plot']} — {parts['verdict']}."
+    assert len(line) <= MAX_CHARS, len(line)
+    assert "\n" not in line and "  " not in line
     assert "2026" in line and "stars" in line
     return line
 
 
-print(assemble(PARTS))
+if __name__ == "__main__":
+    print(assemble(PARTS))
